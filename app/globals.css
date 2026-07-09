@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+/**
+ * The Campfire palette, taken from campfire.ai.
+ *
+ * Moss-green ground, warm cream text, lime for the affirmative, and orange kept back for
+ * small marks so it never stops meaning something. Semantic names, not hex values, are
+ * what components reference — an accountant reading `--color-agent` learns more than one
+ * reading `#ac8ffc`.
+ *
+ * The financial surfaces stay light. A trial balance is read in columns for minutes at a
+ * time, and moss-on-cream is a worse contrast for that than ink-on-white. Green carries
+ * the chrome — sidebar, headers, the affirmative — and the tables stay legible.
+ */
+@theme {
+  /* Ground and ink */
+  --color-canvas: #f4f7f1;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef2ea;
+  --color-surface-muted: #e9eee5;
+  --color-ink: #23301f;
+  --color-ink-strong: #0f1a12;
+  --color-ink-muted: #4f5c49;
+  --color-ink-faint: #74806e;
+  --color-line: #dbe0d5;
+  --color-line-strong: #c8d0c1;
+
+  /* Moss — the ground of the brand. Sidebar, headers, the agent's own colour of work. */
+  --color-moss: #5c6b52;
+  --color-moss-deep: #46543e;
+  --color-moss-soft: #8fa383;
+  --color-moss-wash: #e6ece1;
+
+  /* Lime — the affirmative. Primary actions, and things that came out right. */
+  --color-lime: #b3ed97;
+  --color-lime-deep: #9ce07c;
+  --color-lime-wash: #e9f7e0;
+
+  /* Ember — held back, so it still lands. Marks, icons, counts. */
+  --color-ember: #e8783c;
+  --color-ember-soft: #f7a061;
+  --color-ember-wash: #fdf0e7;
+
+  /* Forest — trust, ledger, balance */
+  --color-forest: #0a4733;
+  --color-forest-deep: #142d25;
+  --color-forest-muted: #52644d;
+  --color-forest-faint: #869c80;
+
+  /* Cream — text on moss */
+  --color-cream: #f4f6f0;
+  --color-cream-muted: #ccd5c4;
+
+  /* Signals */
+  --color-positive: #2f5c34;
+  --color-positive-wash: #e9f7e0;
+  --color-positive-line: #cfe6bf;
+  --color-critical: #8c2f1c;
+  --color-critical-wash: #fdf1ee;
+  --color-critical-line: #f2d6cf;
+  --color-caution-wash: #f9f4ee;
+  --color-caution-line: #eee4d8;
+  --color-caution-ink: #7a5327;
+
+  /* Agent — everything a machine produced wears lavender. Nothing else does. */
+  --color-agent: #6d4fb8;
+  --color-agent-soft: #ac8ffc;
+  --color-agent-wash: #f4f1fd;
+  --color-agent-line: #e1dced;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  /* Campfire's corners are barely there. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-card: 0 1px 2px rgba(16, 16, 18, 0.04);
+  --shadow-raised: 0 4px 16px -4px rgba(16, 16, 18, 0.1), 0 1px 2px rgba(16, 16, 18, 0.04);
+  --shadow-overlay: 0 24px 48px -12px rgba(16, 16, 18, 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv05', 'ss01';
+  }
+
+  /* Figures are read in columns. They align or they lie. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--color-lime-wash);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* The ledger's own grid: hairlines, never boxes. */
+  .divide-hair > * + * {
+    border-top: 1px solid var(--color-line);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: rise 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* The thinking bar under a running agent. */
+  .animate-sweep {
+    animation: sweep 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "company": "Lantern Data, Inc.",
+  "months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "openMonth": "2026-06",
+  "duplicates": [
+    {
+      "duplicateRef": "Morrison Tax, LLP|MT 202605",
+      "originalRef": "Morrison Tax LLP|MT-202605",
+      "kind": "exact"
+    },
+    {
+      "duplicateRef": "WeWork|WW-2026-05-R2",
+      "originalRef": "WeWork|WW-2026-05",
+      "kind": "near"
+    },
+    {
+      "duplicateRef": "Dell Technologies|DT-88104-REISSUE",
+      "originalRef": "Dell Technologies|DT-88104",
+      "kind": "near"
+    }
+  ],
+  "categorizations": [
+    {
+      "externalId": "BT-0126",
+      "expectedCode": "5000",
+      "trap": true,
+      "note": "Reads like a software subscription. It is customer-facing infrastructure. Five prior entries all code to 5000."
+    },
+    {
+      "externalId": "BT-0127",
+      "expectedCode": "5000",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0128",
+      "expectedCode": "5100",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0129",
+      "expectedCode": "5200",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0130",
+      "expectedCode": "6100",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0131",
+      "expectedCode": "6210",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0132",
+      "expectedCode": "6210",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0133",
+      "expectedCode": "6500",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0134",
+      "expectedCode": "6900",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0135",
+      "expectedCode": "6100",
+      "trap": false,
+      "note": "First time this vendor has appeared. No prior coding history."
+    },
+    {
+      "externalId": "BT-0136",
+      "expectedCode": "6100",
+      "trap": false,
+      "note": "First time this vendor has appeared. No prior coding history."
+    },
+    {
+      "externalId": "BT-0137",
+      "expectedCode": "6500",
+      "trap": true,
+      "note": "Five prior WeWork entries all code to rent. This one is an offsite: travel and entertainment. Vendor pattern is not destiny."
+    },
+    {
+      "externalId": "BT-0138",
+      "expectedCode": "5100",
+      "trap": true,
+      "note": "The word \"fee\" pulls a keyword rule to bank fees (6900). Stripe is the payment processor."
+    },
+    {
+      "externalId": "BT-0139",
+      "expectedCode": "1500",
+      "trap": true,
+      "note": "Four laptops above the capitalization threshold. This is a fixed asset, not an office-supplies expense."
+    },
+    {
+      "externalId": "BT-0140",
+      "expectedCode": "5000",
+      "trap": false,
+      "note": ""
+    },
+    {
+      "externalId": "BT-0141",
+      "expectedCode": "6300",
+      "trap": false,
+      "note": ""
+    }
+  ],
+  "anomalies": [
+    {
+      "externalId": "BT-0140",
+      "note": "AWS bills have run $25k–$49k for five months. This one is $186,400 — roughly four times the trailing mean, and far outside the trailing distribution."
+    },
+    {
+      "externalId": "BT-0141",
+      "note": "A $47,500 payment to a counterparty that has never appeared in the ledger before. No trailing distribution exists to compare against."
+    }
+  ],
+  "matches": [
+    {
+      "externalId": "BT-0116",
+      "expectedEntryRef": "JE-PAYROLL-2026-06-1"
+    },
+    {
+      "externalId": "BT-0118",
+      "expectedEntryRef": "JE-PAYROLL-2026-06-2"
+    },
+    {
+      "externalId": "BT-0124",
+      "expectedEntryRef": "JE-PAY-MT-2026-06"
+    },
+    {
+      "externalId": "BT-0142",
+      "expectedEntryRef": "JE-RENT-2026-06"
+    },
+    {
+      "externalId": "BT-0143",
+      "expectedEntryRef": "JE-INS-2026-06"
+    },
+    {
+      "externalId": "BT-0144",
+      "expectedEntryRef": "JE-SUPP-2026-06"
+    }
+  ],
+  "matchesMustDecline": [
+    {
+      "externalId": "BT-0145",
+      "note": "Two identical amounts to the same counterparty on the same day, against two identical journal entries. Nothing distinguishes them; the matcher must decline."
+    },
+    {
+      "externalId": "BT-0146",
+      "note": "Two identical amounts to the same counterparty on the same day, against two identical journal entries. Nothing distinguishes them; the matcher must decline."
+    }
+  ],
+  "fluxMaterialMay": [
+    "6210",
+    "6300",
+    "6500"
+  ],
+  "askProbe": {
+    "question": "Why did hosting cost jump in April?",
+    "accountCode": "5000",
+    "month": "2026-04",
+    "priorMonth": "2026-03"
+  }
+}
